@@ -25,6 +25,11 @@ table 50103 "PR Material Header"
         field(2; "Request Date"; Date)
         {
             DataClassification = ToBeClassified;
+
+            trigger OnValidate()
+            begin
+                UpdateDocLines(FieldNo("Request Date"));
+            end;
         }
         field(3; "User ID"; code[150])
         {
@@ -291,10 +296,13 @@ table 50103 "PR Material Header"
         field(33; "Payment Terms Code"; Text[100])
         {
             DataClassification = ToBeClassified;
+            // Tipe tetap Text[100] supaya tidak breaking schema; relation dipakai untuk dropdown dari master Payment Terms
+            TableRelation = "Payment Terms".Code;
             trigger OnValidate()
             var
                 lRec: Record "Payment Terms";
             begin
+                "Payment Terms Code" := UpperCase("Payment Terms Code");
                 lRec.RESET;
                 lRec.SETRANGE(lRec.Code, Rec."Payment Terms Code");
                 IF lRec.FINDFIRST THEN BEGIN
@@ -505,6 +513,8 @@ table 50103 "PR Material Header"
                         lRecPRLine.VALIDATE("Unit Group", "Unit Group");
                     FieldNo("MR Usage Category"):
                         lRecPRLine.VALIDATE("MR Usage Category", "MR Usage Category");
+                    FieldNo("Request Date"):
+                        lRecPRLine.VALIDATE("Request Date", "Request Date");
                 end;
                 lRecPRLine.MODIFY(TRUE);
             UNTIL lRecPRLine.NEXT = 0;

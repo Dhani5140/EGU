@@ -1275,6 +1275,16 @@ table 50104 "PR Material Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
+        field(68; "Request Date"; Date)
+        {
+            Caption = 'Request Date';
+            DataClassification = ToBeClassified;
+        }
+        field(69; "Promised Receipt Date"; Date)
+        {
+            Caption = 'Promised Receipt Date';
+            DataClassification = ToBeClassified;
+        }
 
 
 
@@ -1317,6 +1327,7 @@ table 50104 "PR Material Line"
             Rec."Shortcut Dimension 8 Code" := lRecPRHeader."Shortcut Dimension 8 Code";
             Rec.VALIDATE("Vendor No.", lRecPRHeader."Vendor No");
             Rec.VALIDATE("Document Date", lRecPRHeader."Document Date");
+            Rec."Request Date" := lRecPRHeader."Request Date";
         END;
         "Created By" := UserId;
         "Created Date" := CurrentDateTime;

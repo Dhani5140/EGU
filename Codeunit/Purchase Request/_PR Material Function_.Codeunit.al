@@ -505,6 +505,10 @@ codeunit 50104 "PR Material Function"
         PurchLineIns."PR Type" := PurchLineIns."PR Type"::Material;
         PurchLineIns."PPH 22" := ParRFQLine."PPH 22";
         //PurchLineIns.PBBKB := ParRFQLine.PBBKB;
+        IF ParRFQLine."Request Date" <> 0D THEN
+            PurchLineIns."Requested Receipt Date" := ParRFQLine."Request Date";
+        IF ParRFQLine."Promised Receipt Date" <> 0D THEN
+            PurchLineIns."Promised Receipt Date" := ParRFQLine."Promised Receipt Date";
         PurchLineIns.MODIFY(TRUE);
         //updOutstandingQtyRFQ(ParRFQLine, PurchLineIns.RecordID, ParRFQLine."Qty to PO", TRUE)
     end;
@@ -540,7 +544,7 @@ codeunit 50104 "PR Material Function"
             lRecPRHeader.VALIDATE("No. Series", lRecNoSeries."PR Material Nos.");
             IF ParMRHeader.RequesterID <> '' THEN lRecPRHeader.VALIDATE(RequesterID, ParMRHeader.RequesterID);
             lRecPRHeader.VALIDATE("Requester Name", ParMRHeader."Requester Name");
-            lRecPRHeader.VALIDATE("Request Date", WORKDATE);
+            IF ParMRHeader."Request Date" <> 0D THEN lRecPRHeader.VALIDATE("Request Date", ParMRHeader."Request Date") ELSE lRecPRHeader.VALIDATE("Request Date", WORKDATE);
             lRecPRHeader.VALIDATE("Location Code", ParMRHeader."Location Code");
             lRecPRHeader."External Document No." := ParMRHeader."Material Req. No.";
             lRecPRHeader.VALIDATE("Shortcut Dimension 1 Code", ParMRHeader."Shortcut Dimension 1 Code");
@@ -655,6 +659,11 @@ codeunit 50104 "PR Material Function"
         lrecPRLine.Validate("Part No.", MRLine."Part No.");
         lrecPRLine.VALIDATE("Shortcut Dimension 1 Code", MRLine."Shortcut Dimension 1 Code");
         lrecPRLine.VALIDATE("Shortcut Dimension 2 Code", MRLine."Shortcut Dimension 2 Code");
+        // Tanggal ikut MR asal line ini (PR bisa gabungan beberapa MR); kosong = tetap default header PR
+        IF MRLine."Request Date" <> 0D THEN
+            lrecPRLine."Request Date" := MRLine."Request Date";
+        IF MRLine."Promised Receipt Date" <> 0D THEN
+            lrecPRLine."Promised Receipt Date" := MRLine."Promised Receipt Date";
         lrecPRLine.MODIFY(TRUE);
     end;
     //New
@@ -1050,6 +1059,8 @@ codeunit 50104 "PR Material Function"
             PurchHeader.VALIDATE("Payment Terms Code", COPYSTR(PRHeader."Payment Terms Code", 1, 10));
         PurchHeader."Your Reference" := PRHeader."Purchase Req. No.";
         PurchHeader."Purchase Req. No." := PRHeader."Purchase Req. No.";
+        // Assign langsung (bukan VALIDATE) supaya tidak memicu konfirmasi/update line standar
+        PurchHeader."Requested Receipt Date" := PRHeader."Request Date";
         SetDimPurchHeader(PurchHeader, 1, PRHeader."Shortcut Dimension 1 Code");
         SetDimPurchHeader(PurchHeader, 2, PRHeader."Shortcut Dimension 2 Code");
         SetDimPurchHeader(PurchHeader, 3, PRHeader."Shortcut Dimension 3 Code");
@@ -1127,7 +1138,10 @@ codeunit 50104 "PR Material Function"
         SetDimPurchLine(PurchLine, 7, PRLine."Shortcut Dimension 7 Code");
         SetDimPurchLine(PurchLine, 8, PRLine."Shortcut Dimension 8 Code");
 
-
+        IF PRLine."Request Date" <> 0D THEN
+            PurchLine."Requested Receipt Date" := PRLine."Request Date";
+        IF PRLine."Promised Receipt Date" <> 0D THEN
+            PurchLine."Promised Receipt Date" := PRLine."Promised Receipt Date";
 
         PurchLine.MODIFY(TRUE);
     end;
@@ -1382,6 +1396,7 @@ codeunit 50104 "PR Material Function"
             lRecRFQHeader.VALIDATE("Location Code", ParPRHeader."Location Code");
         lRecRFQHeader."Material Req. No." := ParPRHeader."MR No.";
         lRecRFQHeader.Remarks := ParPRHeader.Remarks;
+        lRecRFQHeader."Request Date" := ParPRHeader."Request Date";
         lRecRFQHeader.MODIFY(TRUE);
 
         // Buat RFQ Line dari tiap PR Line

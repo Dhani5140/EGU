@@ -693,6 +693,47 @@ codeunit 50110 "MII Subscriber"
     //     END;
     // end;
 
+    // Purch. Inv. Header/Line standar tidak punya Requested/Promised Receipt Date,
+    // jadi dibawa manual saat posting invoice (Receipt sudah otomatis via TransferFields).
+    // Header: Request Date saja; Line: Request Date + Promised Receipt Date.
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePurchInvHeaderInsert', '', false, false)]
+    local procedure OnBeforePurchInvHeaderInsert(var PurchInvHeader: Record "Purch. Inv. Header"; var PurchHeader: Record "Purchase Header"; CommitIsSupressed: Boolean)
+    var
+        lRecPurchLine: Record "Purchase Line";
+        lRecPurchRcptHeader: Record "Purch. Rcpt. Header";
+    begin
+        PurchInvHeader."Request Date" := PurchHeader."Requested Receipt Date";
+        IF PurchInvHeader."Request Date" <> 0D THEN
+            EXIT;
+
+        // Invoice terpisah (Get Receipt Lines): ambil dari receipt pertama yang ditarik
+        lRecPurchLine.RESET;
+        lRecPurchLine.SETRANGE("Document Type", PurchHeader."Document Type");
+        lRecPurchLine.SETRANGE("Document No.", PurchHeader."No.");
+        lRecPurchLine.SETFILTER("Receipt No.", '<>%1', '');
+        IF lRecPurchLine.FINDFIRST THEN
+            IF lRecPurchRcptHeader.GET(lRecPurchLine."Receipt No.") THEN
+                PurchInvHeader."Request Date" := lRecPurchRcptHeader."Requested Receipt Date";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePurchInvLineInsert', '', false, false)]
+    local procedure OnBeforePurchInvLineInsert(var PurchInvLine: Record "Purch. Inv. Line"; var PurchInvHeader: Record "Purch. Inv. Header"; var PurchaseLine: Record "Purchase Line"; CommitIsSupressed: Boolean; var xPurchaseLine: Record "Purchase Line")
+    var
+        lRecPurchRcptLine: Record "Purch. Rcpt. Line";
+    begin
+        PurchInvLine."Request Date" := PurchaseLine."Requested Receipt Date";
+        PurchInvLine."Promised Receipt Date" := PurchaseLine."Promised Receipt Date";
+        IF (PurchInvLine."Request Date" <> 0D) OR (PurchInvLine."Promised Receipt Date" <> 0D) THEN
+            EXIT;
+
+        // Invoice terpisah (Get Receipt Lines): ambil dari receipt line asal
+        IF PurchaseLine."Receipt No." <> '' THEN
+            IF lRecPurchRcptLine.GET(PurchaseLine."Receipt No.", PurchaseLine."Receipt Line No.") THEN BEGIN
+                PurchInvLine."Request Date" := lRecPurchRcptLine."Requested Receipt Date";
+                PurchInvLine."Promised Receipt Date" := lRecPurchRcptLine."Promised Receipt Date";
+            END;
+    end;
+
     var
         gRecMIISetup: Record "MII Setup";
         gRecSourceCodeSetup: Record "Source Code Setup";

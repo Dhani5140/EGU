@@ -93,6 +93,19 @@ tableextension 50174 "Purch. Inv. Line Ext" extends "Purch. Inv. Line"
             TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(3), Blocked = CONST(FALSE));
             CaptionClass = '1,2,3';
         }
+        // Standar tidak ada di Purch. Inv. Line; diisi saat posting dari Requested/Promised Receipt Date (MII Subscriber)
+        field(50100; "Request Date"; Date)
+        {
+            Caption = 'Request Date';
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
+        field(50101; "Promised Receipt Date"; Date)
+        {
+            Caption = 'Promised Receipt Date';
+            DataClassification = ToBeClassified;
+            Editable = false;
+        }
         // field(50022; "WHT Business Posting Group"; Code[20])
         // {
         //     Caption = 'WHT Business Posting Group';

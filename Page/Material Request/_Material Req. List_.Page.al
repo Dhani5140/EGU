@@ -35,6 +35,10 @@ page 50101 "Material Req. List"
                 {
                     ApplicationArea = All;
                 }
+                field("Request Date"; Rec."Request Date")
+                {
+                    ApplicationArea = All;
+                }
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;

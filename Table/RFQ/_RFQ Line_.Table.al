@@ -54,11 +54,11 @@ table 50106 "RFQ Line"
                             IF lRecItem.FINDFIRST THEN BEGIN
                                 // VALIDATE("PPH 22", lRecItem."PPH 22");
                                 VALIDATE("VAT Prod. Posting Group", lRecItem."VAT Prod. Posting Group");
-
+                                "Item Category Code" := lRecItem."Item Category Code";
                             END
                             ELSE BEGIN
                                 VALIDATE("VAT Prod. Posting Group", '');
-
+                                "Item Category Code" := '';
                                 VALIDATE("PPH 22", FALSE);
                             END;
                         END;
@@ -570,6 +570,23 @@ table 50106 "RFQ Line"
         {
             DataClassification = ToBeClassified;
         }
+        field(64; "Item Category Code"; Code[20])
+        {
+            Caption = 'Item Category Code';
+            DataClassification = ToBeClassified;
+            TableRelation = "Item Category";
+            Editable = false; // ditarik otomatis dari Master Item
+        }
+        field(65; "Request Date"; Date)
+        {
+            Caption = 'Request Date';
+            DataClassification = ToBeClassified;
+        }
+        field(66; "Promised Receipt Date"; Date)
+        {
+            Caption = 'Promised Receipt Date';
+            DataClassification = ToBeClassified;
+        }
     }
     keys
     {
@@ -594,6 +611,7 @@ table 50106 "RFQ Line"
             Rec."Shortcut Dimension 6 Code" := lRecRFQHeader."Shortcut Dimension 6 Code";
             Rec."Shortcut Dimension 7 Code" := lRecRFQHeader."Shortcut Dimension 7 Code";
             Rec."Shortcut Dimension 8 Code" := lRecRFQHeader."Shortcut Dimension 8 Code";
+            Rec."Request Date" := lRecRFQHeader."Request Date";
         END;
         "Created By" := UserId;
         "Created Date" := CurrentDateTime;

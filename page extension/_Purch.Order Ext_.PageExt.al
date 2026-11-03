@@ -2,6 +2,17 @@ pageextension 50102 "Purchase Order Ext" extends "Purchase Order"
 {
     layout
     {
+        // Field standar, diisi dari RFQ/PR; dipromosikan supaya terlihat walau FastTab tertutup
+        modify("Requested Receipt Date")
+        {
+            Caption = 'Request Date';
+            Importance = Promoted;
+        }
+        // Promised Receipt Date hanya dipakai di level line
+        modify("Promised Receipt Date")
+        {
+            Visible = false;
+        }
         addafter("Location Code")
         {
             field("Receiving No. Series"; Rec."Receiving No. Series")

@@ -729,6 +729,12 @@ page 50139 "RFQ Card"
                     ApplicationArea = All;
                     Editable = gBolEditable;
                 }
+                field("Request Date"; Rec."Request Date")
+                {
+                    ApplicationArea = All;
+                    Editable = gBolEditable;
+                    ToolTip = 'Tanggal barang diminta datang. Otomatis diturunkan ke semua line.';
+                }
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;

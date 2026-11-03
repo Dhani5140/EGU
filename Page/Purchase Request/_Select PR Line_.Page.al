@@ -43,6 +43,10 @@ page 50134 "Select PR Line"
                 {
                     Editable = false;
                 }
+                field("Direct Unit Cost"; Rec."Direct Unit Cost")
+                {
+                    Editable = false;
+                }
             }
         }
     }

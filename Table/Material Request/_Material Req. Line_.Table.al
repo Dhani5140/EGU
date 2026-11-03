@@ -38,17 +38,21 @@ table 50102 "Material Req. Line"
                     lRecItem.SETRANGE(lRecItem."No.", "Item No.");
                     IF lRecItem.FINDFIRST THEN BEGIN
                         "Description" := lrecItem.Description;
+                        "Item Category Code" := lRecItem."Item Category Code";
                         //VALIDATE("VAT Prod. Posting Group", lRecItem."VAT Prod. Posting Group");
 
                         //VALIDATE("Direct Unit Cost", gCUMSIFunct.getPurchPrice("Vendor No.", "Item No.", "Document Date"));
                     END
                     ELSE BEGIN
                         "Description" := '';
+                        "Item Category Code" := '';
                         //VALIDATE("VAT Prod. Posting Group", '');
 
                         //VALIDATE("Direct Unit Cost", 0);
                     END;
                 end
+                else
+                    "Item Category Code" := '';
             end;
 
         }
@@ -377,6 +381,23 @@ table 50102 "Material Req. Line"
                     ERROR('Qty to PR tidak boleh lebih dari sisa %1.', "Outstanding Quantity");
             end;
         }
+        field(56; "Item Category Code"; Code[20])
+        {
+            Caption = 'Item Category Code';
+            DataClassification = ToBeClassified;
+            TableRelation = "Item Category";
+            Editable = false; // ditarik otomatis dari Master Item
+        }
+        field(57; "Request Date"; Date)
+        {
+            Caption = 'Request Date';
+            DataClassification = ToBeClassified;
+        }
+        field(58; "Promised Receipt Date"; Date)
+        {
+            Caption = 'Promised Receipt Date';
+            DataClassification = ToBeClassified;
+        }
     }
     keys
     {
@@ -404,6 +425,7 @@ table 50102 "Material Req. Line"
             Rec."Shortcut Dimension 8 Code" := lRecMRHeader."Shortcut Dimension 8 Code";
             Rec."Unit Group" := lRecMRHeader."Unit Group";
             Rec."MR Usage Category" := lRecMRHeader."MR Usage Category";
+            Rec."Request Date" := lRecMRHeader."Request Date";
         END;
         "Created By" := UserId;
         "Created Date" := CurrentDateTime;

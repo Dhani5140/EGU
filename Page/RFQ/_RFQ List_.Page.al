@@ -21,6 +21,10 @@ page 50198 "RFQ List"
                 {
                     ApplicationArea = All;
                 }
+                field("Request Date"; Rec."Request Date")
+                {
+                    ApplicationArea = All;
+                }
                 field(Status; Rec.Status)
                 {
                     ApplicationArea = All;

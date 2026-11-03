@@ -44,6 +44,16 @@ page 50115 "PR Material Lines"
                     DecimalPlaces = 0 : 5;
                     Editable = FALSE;
                 }
+                field("Direct Unit Cost"; Rec."Direct Unit Cost")
+                {
+                    ApplicationArea = All;
+                    Editable = FALSE;
+                }
+                field("Line Amount"; Rec."Line Amount")
+                {
+                    ApplicationArea = All;
+                    Editable = FALSE;
+                }
 
             }
         }

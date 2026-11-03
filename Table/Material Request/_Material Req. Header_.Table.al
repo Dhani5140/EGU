@@ -321,6 +321,16 @@ table 50101 "Material Req. Header"
             Caption = 'In-Transit Code';
             TableRelation = Location WHERE("Use As In-Transit" = CONST(true));
         }
+        field(34; "Request Date"; Date)
+        {
+            Caption = 'Request Date';
+            DataClassification = ToBeClassified;
+
+            trigger OnValidate()
+            begin
+                UpdateDocLines(FieldNo("Request Date"));
+            end;
+        }
     }
     keys
     {
@@ -477,6 +487,8 @@ table 50101 "Material Req. Header"
                         lRecMRLine.VALIDATE("Unit Group", "Unit Group");
                     FieldNo("MR Usage Category"):
                         lRecMRLine.VALIDATE("MR Usage Category", "MR Usage Category");
+                    FieldNo("Request Date"):
+                        lRecMRLine.VALIDATE("Request Date", "Request Date");
                 end;
                 lRecMRLine.MODIFY(TRUE);
             UNTIL lRecMRLine.NEXT = 0;

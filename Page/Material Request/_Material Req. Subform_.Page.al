@@ -46,6 +46,10 @@ page 50103 "Material Req. Subform"
                     ApplicationArea = all;
                     Editable = gBolEditable;
                 }
+                field("Item Category Code"; Rec."Item Category Code")
+                {
+                    ApplicationArea = all;
+                }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = all;
@@ -91,6 +95,16 @@ page 50103 "Material Req. Subform"
                 //     end;
                 // }
                 field("Unit of Measure"; Rec."Unit of Measure")
+                {
+                    ApplicationArea = all;
+                    Editable = gBolEditable;
+                }
+                field("Request Date"; Rec."Request Date")
+                {
+                    ApplicationArea = all;
+                    Editable = gBolEditable;
+                }
+                field("Promised Receipt Date"; Rec."Promised Receipt Date")
                 {
                     ApplicationArea = all;
                     Editable = gBolEditable;

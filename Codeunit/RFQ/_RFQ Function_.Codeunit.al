@@ -1737,6 +1737,7 @@ codeunit 50193 "RFQ Function"
             lRecRFQHeader.VALIDATE("Shortcut Dimension 8 Code", ParPRHeader."Shortcut Dimension 8 Code");
             lRecRFQHeader."Material Req. No." := ParPRHeader."Material Req. No.";
             lRecRFQHeader."Purchase Request No." := ParPRHeader."Purchase Req. No.";
+            lRecRFQHeader."Request Date" := ParPRHeader."Request Date";
             lRecRFQHeader.MODIFY(TRUE);
             lRecPRLine.RESET;
             lRecPRLine.SETRANGE(lRecPRLine."Purchase Req. No.", ParPRHeader."Purchase Req. No.");
@@ -1823,6 +1824,10 @@ codeunit 50193 "RFQ Function"
         lrecRFQLine.VALIDATE("Shortcut Dimension 8 Code", ParPRLine."Shortcut Dimension 8 Code");
         lrecRFQLine.VALIDATE(Remarks, ParPRLine.Remarks);
         lrecRFQLine."from PR" := TRUE;
+        IF ParPRLine."Request Date" <> 0D THEN
+            lrecRFQLine."Request Date" := ParPRLine."Request Date";
+        IF ParPRLine."Promised Receipt Date" <> 0D THEN
+            lrecRFQLine."Promised Receipt Date" := ParPRLine."Promised Receipt Date";
         lrecRFQLine.MODIFY(TRUE);
 
         insertRFQLineDetailsfromRFQLine(lrecRFQLine);
@@ -2143,6 +2148,8 @@ codeunit 50193 "RFQ Function"
                     PurchHeaderIns."RFQ No." := lRecRFQLine."RFQ No.";
                     PurchHeaderIns."Purchase Req. No." := lRecRFQLine."Purchase Req. No.";
                     PurchHeaderIns."Material Req. No." := lRecRFQLine."Material Req. No.";
+                    // Assign langsung (bukan VALIDATE) supaya Expected Receipt Date di atas tidak dihitung ulang
+                    PurchHeaderIns."Requested Receipt Date" := ParRFQHeader."Request Date";
                     PurchHeaderIns.MODIFY(TRUE);
 
                     createPOLine_RFQ(lRecRFQLine, PurchHeaderIns."No.", BatchNo);
@@ -2292,6 +2299,7 @@ codeunit 50193 "RFQ Function"
 
     procedure createPOHeader_RFQ2(var VenselHeader: Record "Vensel Header")
     var
+        RFQHeader: Record "RFQ Header";
         RFQLine: Record "RFQ Line";
         RFQVendor: Record "RFQ Vendor List";
         PurchHeader: Record "Purchase Header";
@@ -2331,6 +2339,9 @@ codeunit 50193 "RFQ Function"
                         PurchHeader.Validate("Buy-from Vendor No.", RFQVendor."Vendor No.");
                         PurchHeader.Validate("Document Date", WorkDate());
                         PurchHeader."Your Reference" := VenselHeader."Vensel No."; // Tracking dari Vensel
+                        if RFQHeader.Get(RFQLine."RFQ No.") then begin
+                            PurchHeader."Requested Receipt Date" := RFQHeader."Request Date";
+                        end;
                         PurchHeader.Modify(true);
 
                         // Update variabel pelacak untuk baris berikutnya
@@ -2356,6 +2367,11 @@ codeunit 50193 "RFQ Function"
                     PurchLine.Validate("No.", RFQLine."No.");
                     PurchLine.Validate("Location Code", RFQLine."Location Code");
                     PurchLine.Validate(Quantity, RFQLine."Qty to PO");
+
+                    if RFQLine."Request Date" <> 0D then
+                        PurchLine."Requested Receipt Date" := RFQLine."Request Date";
+                    if RFQLine."Promised Receipt Date" <> 0D then
+                        PurchLine."Promised Receipt Date" := RFQLine."Promised Receipt Date";
 
                     // ====================================================================
                     // INI DIA KODENYA: Tarik Expected Receipt Date dari Vendor Selection
@@ -2449,6 +2465,10 @@ codeunit 50193 "RFQ Function"
         PurchLineIns."PR Type" := PurchLineIns."PR Type"::Material;
         PurchLineIns."PPH 22" := ParRFQLine."PPH 22";
         PurchLineIns.PBBKB := ParRFQLine.PBBKB;
+        IF ParRFQLine."Request Date" <> 0D THEN
+            PurchLineIns."Requested Receipt Date" := ParRFQLine."Request Date";
+        IF ParRFQLine."Promised Receipt Date" <> 0D THEN
+            PurchLineIns."Promised Receipt Date" := ParRFQLine."Promised Receipt Date";
         PurchLineIns.MODIFY(TRUE);
         updOutstandingQtyRFQ(ParRFQLine, PurchLineIns.RecordID, ParRFQLine."Qty to PO", TRUE)
     end;

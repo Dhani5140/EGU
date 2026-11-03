@@ -284,6 +284,16 @@ table 50105 "RFQ Header"
             Caption = 'Image';
             DataClassification = ToBeClassified;
         }
+        field(31; "Request Date"; Date)
+        {
+            Caption = 'Request Date';
+            DataClassification = ToBeClassified;
+
+            trigger OnValidate()
+            begin
+                UpdateDocLines(FieldNo("Request Date"));
+            end;
+        }
 
 
     }
@@ -426,6 +436,8 @@ table 50105 "RFQ Header"
                         lRecRFQLine.VALIDATE("Unit Group", "Unit Group");
                     FieldNo("MR Usage Category"):
                         lRecRFQLine.VALIDATE("MR Usage Category", "MR Usage Category");
+                    FieldNo("Request Date"):
+                        lRecRFQLine.VALIDATE("Request Date", "Request Date");
                 end;
                 lRecRFQLine.MODIFY(TRUE);
             UNTIL lRecRFQLine.NEXT = 0;

@@ -90,6 +90,11 @@ page 50175 "Material Req. Card APPRV"
                     ApplicationArea = ALL;
                     Editable = Edit;
                 }
+                field("Request Date"; Rec."Request Date")
+                {
+                    ApplicationArea = ALL;
+                    Editable = Edit;
+                }
                 field("Unit Group"; Rec."Unit Group")
                 {
                     ApplicationArea = ALL;

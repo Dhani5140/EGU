@@ -102,6 +102,10 @@ page 50106 "PR Material Subform"
                 //         exit(false);
                 //     end;
                 // }
+                field("Item Category Code"; Rec."Item Category Code")
+                {
+                    ApplicationArea = All;
+                }
                 field("Variant Code"; Rec."Variant Code")
                 {
                     ApplicationArea = all;
@@ -129,6 +133,36 @@ page 50106 "PR Material Subform"
                     begin
                         CurrPage.UPDATE();
                     end;
+                }
+                field("Unit of Measure Code"; Rec."Unit of Measure")
+                {
+                    ApplicationArea = All;
+                    Editable = gBolEditable;
+                }
+                field("Request Date"; Rec."Request Date")
+                {
+                    ApplicationArea = All;
+                    Editable = gBolEditable;
+                }
+                field("Promised Receipt Date"; Rec."Promised Receipt Date")
+                {
+                    ApplicationArea = All;
+                    Editable = gBolEditable;
+                }
+                field("Direct Unit Cost"; Rec."Direct Unit Cost")
+                {
+                    ApplicationArea = All;
+                    Editable = gBolEditable;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.UPDATE();
+                    end;
+                }
+                field("Line Amount"; Rec."Line Amount")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
                 }
                 field("Qty to PO"; Rec."Qty to PO")
                 {
@@ -159,26 +193,6 @@ page 50106 "PR Material Subform"
                     Editable = false;
                 }
                 field("Total Qty On PO"; Rec."Total Qty On PO")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                }
-                field("Unit of Measure Code"; Rec."Unit of Measure")
-                {
-                    ApplicationArea = All;
-                    Editable = gBolEditable;
-                }
-                field("Direct Unit Cost"; Rec."Direct Unit Cost")
-                {
-                    ApplicationArea = All;
-                    Editable = gBolEditable;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.UPDATE();
-                    end;
-                }
-                field("Line Amount"; Rec."Line Amount")
                 {
                     ApplicationArea = All;
                     Editable = false;

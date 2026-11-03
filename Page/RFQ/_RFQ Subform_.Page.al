@@ -37,6 +37,10 @@ page 50119 "RFQ Subform"
                         CurrPage.UPDATE();
                     end;
                 }
+                field("Item Category Code"; Rec."Item Category Code")
+                {
+                    ApplicationArea = All;
+                }
                 field("Description"; Rec."Description")
                 {
                     ApplicationArea = All;
@@ -100,6 +104,16 @@ page 50119 "RFQ Subform"
                 //         CurrPage.UPDATE;
                 //     end;
                 // }
+                field("Request Date"; Rec."Request Date")
+                {
+                    ApplicationArea = All;
+                    Editable = gBolEditable;
+                }
+                field("Promised Receipt Date"; Rec."Promised Receipt Date")
+                {
+                    ApplicationArea = All;
+                    Editable = gBolEditable;
+                }
                 field("Location Code"; Rec."Location Code")
                 {
                     ApplicationArea = All;

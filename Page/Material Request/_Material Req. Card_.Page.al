@@ -93,6 +93,12 @@ page 50102 "Material Req. Card"
                     ApplicationArea = ALL;
                     Editable = Edit;
                 }
+                field("Request Date"; Rec."Request Date")
+                {
+                    ApplicationArea = ALL;
+                    Editable = Edit;
+                    ToolTip = 'Tanggal barang diminta datang. Otomatis diturunkan ke semua line.';
+                }
                 field("Unit Group"; Rec."Unit Group")
                 {
                     ApplicationArea = ALL;

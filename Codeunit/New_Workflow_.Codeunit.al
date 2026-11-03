@@ -1699,10 +1699,29 @@ codeunit 50103 "MII Workflow"
         //insertPRConsApprovalWorkflowTemplate();
     end;
 
+    // OnInsertWorkflowTemplates hanya terpanggil kalau company belum punya template MS-* sama sekali
+    // (company baru / Reset Templates). Di company yang sudah jalan, template MR/PR/RFQ tidak pernah
+    // terbentuk, jadi pastikan lagi setiap kali halaman Workflow Templates dibuka.
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Workflow Setup", 'OnAfterInitWorkflowTemplates', '', false, false)]
+    local procedure OnAfterInitWorkflowTemplates()
+    begin
+        OnAfterInsertApprovalsTableRelations();
+        OnInsertWorkflowTemplates();
+    end;
+
+    local procedure WorkflowTemplateExists(WorkflowCode: Code[17]): Boolean
+    var
+        Workflow: Record Workflow;
+    begin
+        exit(Workflow.Get(WorkflowSetup.GetWorkflowTemplateCode(WorkflowCode)));
+    end;
+
     local procedure insertPRMaterialApprovalWorkflowTemplate()
     var
         Workflow: Record Workflow;
     begin
+        IF WorkflowTemplateExists(PRMaterialApprovalWorkflowCodeTxt) THEN
+            EXIT;
         WorkflowSetup.InsertWorkflowTemplate(Workflow, PRMaterialApprovalWorkflowCodeTxt, PRMaterialApprovalWorkfowDescTxt, PRWorkflowCategoryTxt);
         InsertPRMaterialApprovalWorkflowDetails(Workflow);
         WorkflowSetup.MarkWorkflowAsTemplate(Workflow);
@@ -1721,6 +1740,8 @@ codeunit 50103 "MII Workflow"
     var
         Workflow: Record Workflow;
     begin
+        IF WorkflowTemplateExists(MRApprovalWorkflowCodeTxt) THEN
+            EXIT;
         WorkflowSetup.InsertWorkflowTemplate(Workflow, MRApprovalWorkflowCodeTxt, MRApprovalWorkfowDescTxt, PRWorkflowCategoryTxt);
         InsertMRApprovalWorkflowDetails(Workflow);
         WorkflowSetup.MarkWorkflowAsTemplate(Workflow);
@@ -1730,6 +1751,8 @@ codeunit 50103 "MII Workflow"
     var
         Workflow: Record Workflow;
     begin
+        IF WorkflowTemplateExists(RFQApprovalWorkflowCodeTxt) THEN
+            EXIT;
         WorkflowSetup.InsertWorkflowTemplate(Workflow, RFQApprovalWorkflowCodeTxt, RFQApprovalWorkfowDescTxt, PRWorkflowCategoryTxt);
         InsertRFQApprovalWorkflowDetails(Workflow);
         WorkflowSetup.MarkWorkflowAsTemplate(Workflow);
