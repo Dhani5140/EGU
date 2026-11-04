@@ -339,12 +339,11 @@ page 50103 "Material Req. Subform"
                 trigger OnAction()
                 var
                     EditInExcel: Codeunit "Edit in Excel";
-                    ODataFilter: Text;
-                    Filters: Label 'No eq ''%1''';
-                    m: Record "Material Req. Header";
+                    EditInExcelFilters: Codeunit "Edit in Excel Filters";
                 begin
-                    ODataFilter := StrSubstNo(Filters, m."Material Req. No.", m.Status::Open);
-                    //EditInExcel.EditPageInExcel(CurrPage.ObjectId(true), CurrPage.ObjectId(false), ODataFilter);
+                    Rec.TestField("Material Req. No.");
+                    EditInExcelFilters.AddFieldV2('Material_Req_No', Enum::"Edit in Excel Filter Type"::Equal, Rec."Material Req. No.", Enum::"Edit in Excel Edm Type"::"Edm.String");
+                    EditInExcel.EditPageInExcel(CopyStr(CurrPage.Caption, 1, 240), Page::"Material Req. Subform", EditInExcelFilters);
                 end;
             }
         }
