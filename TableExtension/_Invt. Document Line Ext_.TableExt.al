@@ -19,15 +19,15 @@ tableextension 50114 "Invt. Document Line Ext" extends "Invt. Document Line"
             begin
                 IF xRec.Quantity <> Rec.Quantity THEN BEGIN
                     IF "MR Purch. Receipt" THEN ERROR('This line is from MR purchase receipt, cannot change');
-                    IF ("Material Req. No." <> '') AND ("Material Req. Line No." <> 0) THEN BEGIN
-                        gRecMRLine.RESET;
-                        gRecMRLine.SETRANGE("Material Req. No.", "Material Req. No.");
-                        gRecMRLine.SETRANGE("Line No.", "Material Req. Line No.");
-                        IF gRecMRLine.FINDFIRST THEN BEGIN
-                            IF gRecMRLine."Outstanding Quantity" + (xRec.Quantity - Rec.Quantity) < 0 THEN ERROR('You cannot input more than %1', gRecMRLine."Outstanding Quantity" + xRec.Quantity);
-                            gCUMRFunct.updOutstandingQtyMR(gRecMRLine, Rec.RecordID, Quantity);
-                        END;
-                    END;
+                    // IF ("Material Req. No." <> '') AND ("Material Req. Line No." <> 0) THEN BEGIN
+                        // gRecMRLine.RESET;
+                        // gRecMRLine.SETRANGE("Material Req. No.", "Material Req. No.");
+                        // gRecMRLine.SETRANGE("Line No.", "Material Req. Line No.");
+                        // IF gRecMRLine.FINDFIRST THEN BEGIN
+                            // IF gRecMRLine."Outstanding Quantity" + (xRec.Quantity - Rec.Quantity) < 0 THEN ERROR('You cannot input more than %1', gRecMRLine."Outstanding Quantity" + xRec.Quantity);
+                            // gCUMRFunct.updOutstandingQtyMR(gRecMRLine, Rec.RecordID, Quantity);
+                        // END;
+                    // END;
                 END;
             end;
         }
@@ -48,29 +48,29 @@ tableextension 50114 "Invt. Document Line Ext" extends "Invt. Document Line"
             DataClassification = ToBeClassified;
         }
     }
-    trigger OnDelete()
-    begin
-        IF (Rec."Material Req. No." <> '') AND (Rec."Material Req. Line No." <> 0) THEN BEGIN
-            IF "MR Purch. Receipt" THEN BEGIN
-                gRecMRLine.RESET;
-                gRecMRLine.SETRANGE("Material Req. No.", "Material Req. No.");
-                gRecMRLine.SETRANGE("Line No.", "Material Req. Line No.");
-                IF gRecMRLine.FINDFIRST THEN BEGIN
-                    gCUMRFunct.updQtyInvtShipReceipt(gRecMRLine, Rec.RecordID, 0);
-                END;
-            END
-            ELSE BEGIN
-                gRecMRLine.RESET;
-                gRecMRLine.SETRANGE("Material Req. No.", "Material Req. No.");
-                gRecMRLine.SETRANGE("Line No.", "Material Req. Line No.");
-                IF gRecMRLine.FINDFIRST THEN BEGIN
-                    gCUMRFunct.updOutstandingQtyMR(gRecMRLine, Rec.RecordID, 0);
-                END;
-            END;
-        END;
-    end;
+    // trigger OnDelete()
+    // begin
+        // IF (Rec."Material Req. No." <> '') AND (Rec."Material Req. Line No." <> 0) THEN BEGIN
+            // IF "MR Purch. Receipt" THEN BEGIN
+                // gRecMRLine.RESET;
+                // gRecMRLine.SETRANGE("Material Req. No.", "Material Req. No.");
+                // gRecMRLine.SETRANGE("Line No.", "Material Req. Line No.");
+                // IF gRecMRLine.FINDFIRST THEN BEGIN
+                    // gCUMRFunct.updQtyInvtShipReceipt(gRecMRLine, Rec.RecordID, 0);
+                // END;
+            // END
+            // ELSE BEGIN
+                // gRecMRLine.RESET;
+                // gRecMRLine.SETRANGE("Material Req. No.", "Material Req. No.");
+                // gRecMRLine.SETRANGE("Line No.", "Material Req. Line No.");
+                // IF gRecMRLine.FINDFIRST THEN BEGIN
+                    // gCUMRFunct.updOutstandingQtyMR(gRecMRLine, Rec.RecordID, 0);
+                // END;
+            // END;
+        // END;
+    // end;
 
-    var
-        gRecMRLine: Record "Material Req. Line";
-        gCUMRFunct: Codeunit "Material Req. Function";
+    // var
+        // gRecMRLine: Record "Material Req. Line";
+        // gCUMRFunct: Codeunit "Material Req. Function";
 }

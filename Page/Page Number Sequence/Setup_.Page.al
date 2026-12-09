@@ -17,69 +17,69 @@ page 50120 "MII Setup"
                 {
                     ApplicationArea = All;
                 }
-                field("Material Req. Nos."; Rec."Material Req. Nos.")
-                {
-                    ApplicationArea = all;
-                }
-                field("PR Material Nos."; Rec."PR Material Nos.")
-                {
-                    ApplicationArea = All;
-                }
-                field("PR Asset Nos."; Rec."PR Asset Nos.")
-                {
-                    ApplicationArea = All;
-                    Visible = true;
-                }
-                field("RFQ Nos."; Rec."RFQ Nos.")
-                {
-                    ApplicationArea = All;
-                }
-                field("Vensel Nos"; Rec."Vensel Nos")
-                {
-                    ApplicationArea = all;
-                }
-                field("Item Journal Document Nos"; Rec."Item Journal Document Nos")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Item Journal Document Nos. from MR';
-                }
-                field("InvShip Nos. from MR"; Rec."InvShip Nos. from MR")
-                {
-                    ApplicationArea = all;
-                }
+                // field("Material Req. Nos."; Rec."Material Req. Nos.")
+                // {
+                    // ApplicationArea = all;
+                // }
+                // field("PR Material Nos."; Rec."PR Material Nos.")
+                // {
+                    // ApplicationArea = All;
+                // }
+                // field("PR Asset Nos."; Rec."PR Asset Nos.")
+                // {
+                    // ApplicationArea = All;
+                    // Visible = true;
+                // }
+                // field("RFQ Nos."; Rec."RFQ Nos.")
+                // {
+                    // ApplicationArea = All;
+                // }
+                // field("Vensel Nos"; Rec."Vensel Nos")
+                // {
+                    // ApplicationArea = all;
+                // }
+                // field("Item Journal Document Nos"; Rec."Item Journal Document Nos")
+                // {
+                    // ApplicationArea = All;
+                    // ToolTip = 'Item Journal Document Nos. from MR';
+                // }
+                // field("InvShip Nos. from MR"; Rec."InvShip Nos. from MR")
+                // {
+                    // ApplicationArea = all;
+                // }
                 field("Purchase Order Nos."; Rec."Purchase Order Nos.")
                 {
                     ApplicationArea = All;
                 }
-                field("MR Consignment Nos."; Rec."MR Consignment Nos.")
-                {
-                    ApplicationArea = All;
-                }
-                field("PR Consignment Nos."; Rec."PR Consignment Nos.")
-                {
-                    ApplicationArea = All;
-                }
-                field("RFQ Vendor"; Rec."RFQ Vendor")
-                {
-                    Caption = 'RFQ Max Vendor';
-                    ApplicationArea = all;
+                // field("MR Consignment Nos."; Rec."MR Consignment Nos.")
+                // {
+                    // ApplicationArea = All;
+                // }
+                // field("PR Consignment Nos."; Rec."PR Consignment Nos.")
+                // {
+                    // ApplicationArea = All;
+                // }
+                // field("RFQ Vendor"; Rec."RFQ Vendor")
+                // {
+                    // Caption = 'RFQ Max Vendor';
+                    // ApplicationArea = all;
 
-                }
-                field("Vendor PR Mandatory"; Rec."Vendor PR Mandatory")
-                {
-                    Caption = 'Create PO ON PR';
-                    ApplicationArea = all;
-                }
-                field(Hide; Rec.Hide)
-                {
-                    Caption = 'Create PO ON RFQ';
-                    ApplicationArea = all;
-                }
-                field("Enable TO from RO"; Rec."Enable TO from RO")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Mengaktifkan fitur pembuatan Transfer Order dari Material Request.';
-                }
+                // }
+                // field("Vendor PR Mandatory"; Rec."Vendor PR Mandatory")
+                // {
+                    // Caption = 'Create PO ON PR';
+                    // ApplicationArea = all;
+                // }
+                // field(Hide; Rec.Hide)
+                // {
+                    // Caption = 'Create PO ON RFQ';
+                    // ApplicationArea = all;
+                // }
+                // field("Enable TO from RO"; Rec."Enable TO from RO")
+                // {
+                    // ApplicationArea = All;
+                    // ToolTip = 'Mengaktifkan fitur pembuatan Transfer Order dari Material Request.';
+                // }
 
 
             }

@@ -13,22 +13,23 @@ codeunit 50110 "MII Subscriber"
     // begin
     //     lCURFQFunct.insertRFQLineDetailsfromRFQLine(Rec);
     // end;
-    [EventSubscriber(ObjectType::table, database::"RFQ Vendor List", 'OnAfterInsertEvent', '', false, false)]
-    local procedure onAfterInsertRFQVendor(var Rec: Record "RFQ Vendor List")
-    var
-        lCURFQFunct: Codeunit "RFQ Function";
-    begin
-        lCURFQFunct.insertRFQLineDetailsfromRFQVendor(Rec);
-    end;
+    // [NONAKTIF] RFQ dinonaktifkan - objek dipindah ke _Archive_MR_PR_RFQ_Vensel
+    // [EventSubscriber(ObjectType::table, database::"RFQ Vendor List", 'OnAfterInsertEvent', '', false, false)]
+    // local procedure onAfterInsertRFQVendor(var Rec: Record "RFQ Vendor List")
+    // var
+    //     lCURFQFunct: Codeunit "RFQ Function";
+    // begin
+    //     lCURFQFunct.insertRFQLineDetailsfromRFQVendor(Rec);
+    // end;
 
-    [EventSubscriber(ObjectType::table, database::"RFQ Line", OnBeforeDeleteEvent, '', false, false)]
-    local procedure onbeforeDeleteRFQLineDet(var Rec: Record "RFQ Line")
-    var
-        lCURFQFunct: Codeunit "RFQ Function";
-    begin
-        Rec.VALIDATE("Winner RFQ Line Details", 0);
-        Rec.MODIFY;
-    end;
+    // [EventSubscriber(ObjectType::table, database::"RFQ Line", OnBeforeDeleteEvent, '', false, false)]
+    // local procedure onbeforeDeleteRFQLineDet(var Rec: Record "RFQ Line")
+    // var
+    //     lCURFQFunct: Codeunit "RFQ Function";
+    // begin
+    //     Rec.VALIDATE("Winner RFQ Line Details", 0);
+    //     Rec.MODIFY;
+    // end;
 
     [EventSubscriber(ObjectType::Table, database::"Item Journal Line", 'OnAfterCopyItemJnlLineFromPurchHeader', '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromPurchHeader(var ItemJnlLine: Record "Item Journal Line"; PurchHeader: Record "Purchase Header")

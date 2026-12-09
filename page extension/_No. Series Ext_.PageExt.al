@@ -8,14 +8,14 @@ pageextension 50126 "No. Series Ext" extends "No. Series"
             {
                 ApplicationArea = All;
             }
-            field("PR Material Nos."; Rec."PR Material Nos.")
-            {
-                ApplicationArea = All;
-            }
-            field("RFQ Nos."; Rec."RFQ Nos.")
-            {
-                ApplicationArea = All;
-            }
+            // field("PR Material Nos."; Rec."PR Material Nos.")
+            // {
+                // ApplicationArea = All;
+            // }
+            // field("RFQ Nos."; Rec."RFQ Nos.")
+            // {
+                // ApplicationArea = All;
+            // }
             field("Purchase Order Nos."; Rec."Purchase Order Nos.")
             {
                 ApplicationArea = All;

@@ -32,15 +32,15 @@ tableextension 50109 "Item Journal Line Ext" extends "Item Journal Line"
             trigger OnAfterValidate()
             begin
                 IF xRec.Quantity <> Rec.Quantity THEN BEGIN
-                    IF ("Material Req. No." <> '') AND ("Material Req. Line No." <> 0) THEN BEGIN
-                        gRecMRLine.RESET;
-                        gRecMRLine.SETRANGE("Material Req. No.", "Material Req. No.");
-                        gRecMRLine.SETRANGE("Line No.", "Material Req. Line No.");
-                        IF gRecMRLine.FINDFIRST THEN BEGIN
-                            IF gRecMRLine."Outstanding Quantity" + (xRec.Quantity - Rec.Quantity) < 0 THEN ERROR('You cannot input more than %1', gRecMRLine."Outstanding Quantity" + xRec.Quantity);
-                            gCUMRFunct.updOutstandingQtyMR(gRecMRLine, Rec.RecordID, Quantity);
-                        END;
-                    END;
+                    // IF ("Material Req. No." <> '') AND ("Material Req. Line No." <> 0) THEN BEGIN
+                        // gRecMRLine.RESET;
+                        // gRecMRLine.SETRANGE("Material Req. No.", "Material Req. No.");
+                        // gRecMRLine.SETRANGE("Line No.", "Material Req. Line No.");
+                        // IF gRecMRLine.FINDFIRST THEN BEGIN
+                            // IF gRecMRLine."Outstanding Quantity" + (xRec.Quantity - Rec.Quantity) < 0 THEN ERROR('You cannot input more than %1', gRecMRLine."Outstanding Quantity" + xRec.Quantity);
+                            // gCUMRFunct.updOutstandingQtyMR(gRecMRLine, Rec.RecordID, Quantity);
+                        // END;
+                    // END;
                 END;
             end;
         }
@@ -117,20 +117,20 @@ tableextension 50109 "Item Journal Line Ext" extends "Item Journal Line"
             end;
         }
     }
-    trigger OnDelete()
-    begin
-        IF (Rec."Material Req. No." <> '') AND (Rec."Material Req. Line No." <> 0) THEN BEGIN
-            gRecMRLine.RESET;
-            gRecMRLine.SETRANGE("Material Req. No.", "Material Req. No.");
-            gRecMRLine.SETRANGE("Line No.", "Material Req. Line No.");
-            IF gRecMRLine.FINDFIRST THEN BEGIN
-                gCUMRFunct.updOutstandingQtyMR(gRecMRLine, Rec.RecordID, 0);
-            END;
-        END;
-    end;
+    // trigger OnDelete()
+    // begin
+        // IF (Rec."Material Req. No." <> '') AND (Rec."Material Req. Line No." <> 0) THEN BEGIN
+            // gRecMRLine.RESET;
+            // gRecMRLine.SETRANGE("Material Req. No.", "Material Req. No.");
+            // gRecMRLine.SETRANGE("Line No.", "Material Req. Line No.");
+            // IF gRecMRLine.FINDFIRST THEN BEGIN
+                // gCUMRFunct.updOutstandingQtyMR(gRecMRLine, Rec.RecordID, 0);
+            // END;
+        // END;
+    // end;
 
     var
-        gRecMRLine: Record "Material Req. Line";
-        gCUMRFunct: Codeunit "Material Req. Function";
+        // gRecMRLine: Record "Material Req. Line";
+        // gCUMRFunct: Codeunit "Material Req. Function";
         gCUMSIFunct: Codeunit "MII Function";
 }

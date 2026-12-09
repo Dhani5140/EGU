@@ -185,44 +185,44 @@ tableextension 50101 "Purchase Line Ext" extends "Purchase Line"
         }
 
     }
-    trigger OnDelete()
-    begin
-        IF ("Purchase Req. No." <> '') AND ("Purchase Req. Line No." <> 0) THEN BEGIN
-            CASE "PR Type" OF
-                "PR Type"::Material:
-                    BEGIN
-                        IF ("RFQ No." <> '') AND ("RFQ Line No." <> 0) THEN BEGIN
-                            gRecRFQLine.RESET;
-                            gRecRFQLine.SETRANGE("RFQ No.", "RFQ No.");
-                            gRecRFQLine.SETRANGE("Line No.", "RFQ Line No.");
-                            IF gRecRFQLine.FINDFIRST THEN BEGIN
-                                gCURFQFunct.updOutstandingQtyRFQ(gRecRFQLine, Rec.RecordID, 0, FALSE);
-                            END;
-                        END;
-                    END;
-            // "PR Type"::Asset:
-            //     BEGIN
-            //         gRecMSISetup.GET();
-            //         IF (Rec."PR Line Type" = Rec."PR Line Type"::"Fixed Asset") AND ((Rec."Type" = Rec."Type"::"G/L Account") AND (Rec."No." = gRecMSISetup."No. G/L FA")) THEN deletePRFAList();
-            //         gRecPRAssetLine.RESET;
-            //         gRecPRAssetLine.SETRANGE("Purchase Req. No.", "Purchase Req. No.");
-            //         gRecPRAssetLine.SETRANGE("Line No.", "Purchase Req. Line No.");
-            //         IF gRecPRAssetLine.FINDFIRST THEN BEGIN
-            //             gCUPRAssetFunct.updOutstandingQtyPR(gRecPRAssetLine, Rec.RecordID, 0, FALSE);
-            //         END;
-            //     END;
-            // "PR Type"::Consignment:
-            //     BEGIN
-            //         gRecPRConsLine.RESET;
-            //         gRecPRConsLine.SETRANGE("Purchase Req. No.", "Purchase Req. No.");
-            //         gRecPRConsLine.SETRANGE("Line No.", "Purchase Req. Line No.");
-            //         IF gRecPRConsLine.FINDFIRST THEN BEGIN
+    // trigger OnDelete()
+    // begin
+        // IF ("Purchase Req. No." <> '') AND ("Purchase Req. Line No." <> 0) THEN BEGIN
+            // CASE "PR Type" OF
+                // "PR Type"::Material:
+                    // BEGIN
+                        // IF ("RFQ No." <> '') AND ("RFQ Line No." <> 0) THEN BEGIN
+                            // gRecRFQLine.RESET;
+                            // gRecRFQLine.SETRANGE("RFQ No.", "RFQ No.");
+                            // gRecRFQLine.SETRANGE("Line No.", "RFQ Line No.");
+                            // IF gRecRFQLine.FINDFIRST THEN BEGIN
+                                // gCURFQFunct.updOutstandingQtyRFQ(gRecRFQLine, Rec.RecordID, 0, FALSE);
+                            // END;
+                        // END;
+                    // END;
+            // // "PR Type"::Asset:
+            // //     BEGIN
+            // //         gRecMSISetup.GET();
+            // //         IF (Rec."PR Line Type" = Rec."PR Line Type"::"Fixed Asset") AND ((Rec."Type" = Rec."Type"::"G/L Account") AND (Rec."No." = gRecMSISetup."No. G/L FA")) THEN deletePRFAList();
+            // //         gRecPRAssetLine.RESET;
+            // //         gRecPRAssetLine.SETRANGE("Purchase Req. No.", "Purchase Req. No.");
+            // //         gRecPRAssetLine.SETRANGE("Line No.", "Purchase Req. Line No.");
+            // //         IF gRecPRAssetLine.FINDFIRST THEN BEGIN
+            // //             gCUPRAssetFunct.updOutstandingQtyPR(gRecPRAssetLine, Rec.RecordID, 0, FALSE);
+            // //         END;
+            // //     END;
+            // // "PR Type"::Consignment:
+            // //     BEGIN
+            // //         gRecPRConsLine.RESET;
+            // //         gRecPRConsLine.SETRANGE("Purchase Req. No.", "Purchase Req. No.");
+            // //         gRecPRConsLine.SETRANGE("Line No.", "Purchase Req. Line No.");
+            // //         IF gRecPRConsLine.FINDFIRST THEN BEGIN
 
-            //         END;
-            //     END;
-            END;
-        END;
-    end;
+            // //         END;
+            // //     END;
+            // END;
+        // END;
+    // end;
 
     // procedure deletePRFAList();
     // var
@@ -292,10 +292,10 @@ tableextension 50101 "Purchase Line Ext" extends "Purchase Line"
 
     var
         gRecMSISetup: Record "MII Setup";
-        gRecRFQLine: Record "RFQ Line";
+        // gRecRFQLine: Record "RFQ Line";
         //gRecPRAssetLine: Record "PR Asset Line";
         //gRecPRConsLine: Record "PR Consignment Line";
-        gCURFQFunct: Codeunit "RFQ Function";
+        // gCURFQFunct: Codeunit "RFQ Function";
     //gCUPRAssetFunct: Codeunit "PR Asset Function";
 
 }
