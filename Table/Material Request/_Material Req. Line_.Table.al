@@ -1,10 +1,11 @@
 table 50102 "Material Req. Line"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Modul MR/PR/RFQ/Vendor Selection dinonaktifkan di EGU. Tabel dipertahankan hanya untuk data & integrasi.';
+    ObsoleteTag = '1.0.0.60';
     Caption = 'Material Req. Line';
     DataClassification = ToBeClassified;
     Permissions = tabledata "Material Req. Line" = rmid;
-    LookupPageId = "Material Req. Subform";
-    DrillDownPageId = "Material Req. Subform";
 
     fields
     {
@@ -27,72 +28,24 @@ table 50102 "Material Req. Line"
             else
             if ("Type" = filter('G/L Account')) "G/L Account";
 
-            trigger OnValidate()
-            var
-                lRecItem: Record Item;
-                lRecGL: Record "G/L Account";
-                lRecFA: Record "Fixed Asset";
-            begin
-                if "Type" = "Type"::Item then begin
-                    lRecItem.RESET;
-                    lRecItem.SETRANGE(lRecItem."No.", "Item No.");
-                    IF lRecItem.FINDFIRST THEN BEGIN
-                        "Description" := lrecItem.Description;
-                        "Item Category Code" := lRecItem."Item Category Code";
-                        //VALIDATE("VAT Prod. Posting Group", lRecItem."VAT Prod. Posting Group");
-
-                        //VALIDATE("Direct Unit Cost", gCUMSIFunct.getPurchPrice("Vendor No.", "Item No.", "Document Date"));
-                    END
-                    ELSE BEGIN
-                        "Description" := '';
-                        "Item Category Code" := '';
-                        //VALIDATE("VAT Prod. Posting Group", '');
-
-                        //VALIDATE("Direct Unit Cost", 0);
-                    END;
-                end
-                else
-                    "Item Category Code" := '';
-            end;
-
-        }
+}
         field(4; Description; Text[1024])
         {
             Caption = 'Description';
             DataClassification = ToBeClassified;
 
-            trigger OnValidate()
-            begin
-                Rec.CalcFields(Status);
-                Rec.TestField(Status, Rec.Status::Open);
-            end;
         }
         field(5; Quantity; Decimal)
         {
             Caption = 'Quantity';
             DataClassification = ToBeClassified;
 
-            trigger OnValidate()
-            begin
-                TestField(Quantity);
-                Rec.CalcFields(Status);
-                //Rec.TestField(Status, Rec.Status::Open);
-                "Line Amount" := Quantity * "Direct Unit Cost";
-                "Outstanding Quantity" := Quantity;
-                "Outstanding Qty Invt. Shpt" := Quantity;
-                "Qty to PR" := Quantity;
-            end;
         }
         field(6; "Unit of Measure"; Code[10])
         {
             DataClassification = ToBeClassified;
             TableRelation = "Item Unit of Measure".Code where("Item No." = FIeld("Item No."));
 
-            trigger OnValidate()
-            begin
-                Rec.CalcFields(Status);
-                Rec.TestField(Status, Rec.Status::Open);
-            end;
         }
         field(7; "Material Req. Type"; Enum "Material Req. Type")
         {
@@ -113,12 +66,6 @@ table 50102 "Material Req. Line"
             Caption = 'Direct Unit Cost';
             DataClassification = ToBeClassified;
 
-            trigger OnValidate()
-            begin
-                Rec.CalcFields(Status);
-                Rec.TestField(Status, Rec.Status::Open);
-                "Line Amount" := "Quantity" * "Direct Unit Cost";
-            end;
         }
         field(11; "Line Amount"; Decimal)
         {
@@ -242,13 +189,6 @@ table 50102 "Material Req. Line"
         {
             DataClassification = ToBeClassified;
 
-            trigger OnValidate()
-            begin
-                IF (xRec.Cancel = FALSE) AND (Rec.Cancel = TRUE) THEN BEGIN
-                    "Cancelled Datetime" := CurrentDateTime;
-                    "Cancelled USERID" := USERID;
-                END
-            end;
         }
         field(32; "Cancelled Datetime"; Datetime)
         {
@@ -309,14 +249,6 @@ table 50102 "Material Req. Line"
         {
             DataClassification = ToBeClassified;
 
-            trigger OnValidate()
-            begin
-                Rec.CalcFields("Total Qty On Purch Rcpt");
-                IF "Qty Invt. Shpt Purch. Rcpt" < "Total Qty On Purch Rcpt" THEN
-                    "Outstanding Qty Invt. Shpt Bol" := TRUE
-                ELSE
-                    "Outstanding Qty Invt. Shpt Bol" := FALSE;
-            end;
         }
         field(45; "Outstanding Qty Invt. Shpt Bol"; Boolean)
         {
@@ -374,12 +306,6 @@ table 50102 "Material Req. Line"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
 
-            trigger OnValidate()
-            begin
-
-                IF "Qty to PR" > "Outstanding Quantity" THEN
-                    ERROR('Qty to PR tidak boleh lebih dari sisa %1.', "Outstanding Quantity");
-            end;
         }
         field(56; "Item Category Code"; Code[20])
         {
@@ -406,80 +332,5 @@ table 50102 "Material Req. Line"
             Clustered = true;
         }
     }
-    trigger OnInsert()
-    var
-        lRecMRHeader: Record "Material Req. Header";
-    begin
-        lRecMRHeader.RESET;
-        lRecMRHeader.SETRANGE("Material Req. No.", "Material Req. No.");
-        IF lRecMRHeader.FINDFIRST THEN BEGIN
-            Rec."Material Req. Type" := lRecMRHeader."Material Req. Type";
-            Rec."Location Code" := lRecMRHeader."Location Code";
-            Rec."Shortcut Dimension 1 Code" := lRecMRHeader."Shortcut Dimension 1 Code";
-            Rec."Shortcut Dimension 2 Code" := lRecMRHeader."Shortcut Dimension 2 Code";
-            //Rec.VALIDATE("Shortcut Dimension 3 Code", lRecMRHeader."Shortcut Dimension 3 Code");
-            Rec."Shortcut Dimension 4 Code" := lRecMRHeader."Shortcut Dimension 4 Code";
-            Rec."Shortcut Dimension 5 Code" := lRecMRHeader."Shortcut Dimension 5 Code";
-            Rec."Shortcut Dimension 6 Code" := lRecMRHeader."Shortcut Dimension 6 Code";
-            Rec."Shortcut Dimension 7 Code" := lRecMRHeader."Shortcut Dimension 7 Code";
-            Rec."Shortcut Dimension 8 Code" := lRecMRHeader."Shortcut Dimension 8 Code";
-            Rec."Unit Group" := lRecMRHeader."Unit Group";
-            Rec."MR Usage Category" := lRecMRHeader."MR Usage Category";
-            Rec."Request Date" := lRecMRHeader."Request Date";
-        END;
-        "Created By" := UserId;
-        "Created Date" := CurrentDateTime;
-        "Last Modified By" := UserID;
-        "Last Modified Date" := CurrentDateTime;
-    end;
 
-
-    trigger OnModify()
-    begin
-        "Last Modified By" := UserID;
-        "Last Modified Date" := CurrentDateTime;
-    end;
-
-
-    trigger OnDelete()
-    var
-        lRecMRHeader: Record "Material Req. Header";
-    begin
-        lRecMRHeader.RESET();
-        lRecMRHeader.SetRange("Material Req. No.", Rec."Material Req. No.");
-        IF lRecMRHeader.FIND('-') then lRecMRHeader.TestField(Status, lRecMRHeader.Status::Open);
-        Rec.CalcFields("Total Qty On PR", "Total Qty On Inv. Shpt", "Total Qty On Posted Inv. Shpt", "Total Qty On Item Journal", "Total Qty On ILE");
-        IF "Total Qty On PR" <> 0 THEN BEGIN
-            ERROR('This line already has PR, cannot delete');
-        END;
-        IF "Total Qty On Inv. Shpt" <> 0 THEN BEGIN
-            ERROR('This line already has Inventory Shipment, cannot delete');
-        END;
-        IF "Total Qty On Posted Inv. Shpt" <> 0 THEN BEGIN
-            ERROR('This line already has Inventory Shipment, cannot delete');
-        END;
-        IF "Total Qty On Item Journal" <> 0 THEN BEGIN
-            ERROR('This line already has Item Journal, cannot delete');
-        END;
-        IF "Total Qty On ILE" <> 0 THEN BEGIN
-            ERROR('This line already has ILE, cannot delete');
-        END;
-    end;
-
-    local procedure GetItem()
-    var
-        myInt: Integer;
-    begin
-        Rec.TESTFIELD("Item No.");
-        IF Rec."Item No." <> Item."No." THEN Item.GET("Item No.");
-    end;
-
-    var
-        GLAcc: Record "G/L Account";
-        StdTxt: Record "Standard Text";
-        Item: Record "Item";
-        gRecSH: Record "Material Req. Header";
-        gRecSuppH: Record "Material Req. Header";
-        DimMgt: Codeunit DimensionManagement;
-        gCUMSIFunct: Codeunit "MII Function";
 }

@@ -1,5 +1,8 @@
 table 50139 "Request Dept"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'Modul MR/PR/RFQ/Vendor Selection dinonaktifkan di EGU. Tabel dipertahankan hanya untuk data & integrasi.';
+    ObsoleteTag = '1.0.0.60';
     DataClassification = ToBeClassified;
 
     fields
@@ -24,22 +27,5 @@ table 50139 "Request Dept"
     {
         // Add changes to field groups here
     }
-    var
-        myInt: Integer;
 
-    trigger OnInsert()
-    begin
-    end;
-
-    trigger OnModify()
-    begin
-    end;
-
-    trigger OnDelete()
-    begin
-    end;
-
-    trigger OnRename()
-    begin
-    end;
 }
